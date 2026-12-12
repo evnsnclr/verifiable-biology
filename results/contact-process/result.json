@@ -1,0 +1,16 @@
+{
+  "id": "VB-005",
+  "title": "Square-lattice contact process",
+  "kind": "Bound",
+  "claim": "λc ≥ 1573/4000",
+  "scope": "Recovery rate one and rate λ per occupied nearest neighbor on the infinite square lattice. The lower endpoint is 0.39325. The exact critical rate is unknown.",
+  "check": "Exact integer dual",
+  "review": "Local checks only",
+  "reviewed_on": "2026-12-12",
+  "entry": "evidence/README.md",
+  "interval": [
+    "1573/4000",
+    "2"
+  ],
+  "events": []
+}

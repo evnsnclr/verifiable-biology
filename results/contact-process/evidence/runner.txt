@@ -1,0 +1,12 @@
+2026-12-11T23:08:57Z
+contact  contact-process-z2-critical-rate-lower-bound
+61fa88bd1b17a7b6820488650b8c532cd3cd1f09537337b59d968d4314cabab6  README.md
+e655db3017eaec20537aa400075915a1adb0b2c61eb997014eea153908fe22d9  claim.json
+393b29efbc873752afa573a9020d1caff33d722735ee128a977328f908f4fe75  run.py
+sha256:d33b04878620bd2f169ad5e87adee3cfb555dfbebe963f78114049177af677c2 linux arm64
+Runner and machine-readable target at a84d25c5621c4f1c416613194da4408ccc15bc2b
+run: exit 0 after 10 s (docker sandbox)
+certified: the run's interval [1573/4000, 2] lies inside the claimed [1573/4000, 2] (exact rational comparison)
+target established: lower bound 1573/4000 > 181/500
+runner exit 0
+2026-12-11T23:09:07Z

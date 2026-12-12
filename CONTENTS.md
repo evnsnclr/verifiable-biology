@@ -41,3 +41,13 @@ Uniform independent letters, AU, GC and GU pairs, no crossings and at least thre
 Bound · Two integer certificates · Outside check by Aranduil (checked 2026-12-12 UTC)
 
 [Read and reproduce](results/random-rna/) · [Evidence](results/random-rna/evidence/README.md) · [Record](results/random-rna/result.json) · [SHA-256](results/random-rna/SHA256SUMS)
+
+## VB-005 · [Square-lattice contact process](results/contact-process/)
+
+**λc ≥ 1573/4000**
+
+Recovery rate one and rate λ per occupied nearest neighbor on the infinite square lattice. The lower endpoint is 0.39325. The exact critical rate is unknown.
+
+Bound · Exact integer dual · Local checks only (checked 2026-12-12 UTC)
+
+[Read and reproduce](results/contact-process/) · [Evidence](results/contact-process/evidence/README.md) · [Record](results/contact-process/result.json) · [SHA-256](results/contact-process/SHA256SUMS)

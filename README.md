@@ -14,6 +14,7 @@ Curated by [Evan Smith](https://github.com/evnsnclr) with OpenAI tools. Each ent
 | VB-002 | [Smoluchowski coagulation](results/smoluchowski/) | At most one profile at fixed mass | [Lean 4 kernel replay](results/smoluchowski/evidence/Direct.lean) | Statement and proof awaiting review |
 | VB-003 | [Chvátal–Sankoff constant](results/chvatal-sankoff/) | γ₄ < 677/1000 | [Integer graph certificate](results/chvatal-sankoff/evidence/README.md) | Outside review pending |
 | VB-004 | [Random RNA folding](results/random-rna/) | 219/625 ≤ β ≤ 997/2445 | [Two integer certificates](results/random-rna/evidence/README.md) | Outside check by Aranduil |
+| VB-005 | [Square-lattice contact process](results/contact-process/) | λc ≥ 1573/4000 | [Exact integer dual](results/contact-process/evidence/README.md) | Local checks only |
 
 The results above concern mathematical models. A proof can settle a stated theorem while the connection to a broader biological question remains open. The review column describes the linked version. See the [dated records](CONTENTS.md) for details.
 

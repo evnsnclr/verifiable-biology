@@ -1,0 +1,6 @@
+truth_table_generator=46112 truth_table_cylinders=838
+fixed=[1, 2, 6, 19, 63, 216, 760, 2725, 9910, 36446] free_windows=4655 distinct_submasks=421134
+family=147966 orbit_orientations=1169097
+decoded_digest=999feaa9909d6809edc6f140cbd0af7c135b003a4dbf58781cae49c095bde600 bytes=729164 inequality_count=112492
+nonzero_equalities=28228 nonzero_cylinders=112492 extra_orientations=0 nonzero_coefficients=139176
+residual_sha256=9d1807d55d2381d0523a8096a538e3cc9bb870aed161017dff44992900f848e5 margin=896666596375180/4047329
