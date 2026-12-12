@@ -1,0 +1,31 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+c536646f2b9853167637c1d3fb65b0d66b33bae435e31e0e7f390a8f11f6f72d Statements/smoluchowski-self-similar-uniqueness.lean
+c3120f4ae539ff54e1bfc85d37ea1edbc1e6b01b8829300b458eddb1c708280a proofs/smoluchowski-self-similar-uniqueness.lean
+2164cb06a152f9ab70126fed9d99e4a2e13354d84e6c96d66f16e271b0219054 Direct.lean
+
+1. Exact candidates. One placeholder in the statement file is expected.
+Compiling Statements/smoluchowski-self-similar-uniqueness.lean
+Statements/smoluchowski-self-similar-uniqueness.lean:44:8: warning: declaration uses `sorry`
+Compiling proofs/smoluchowski-self-similar-uniqueness.lean
+Bio.smoluchowski_self_similar_uniqueness.proof : ∀ (M : ℝ),
+  0 < M →
+    ∀ (f g : ℝ → ℝ),
+      Bio.smoluchowski_self_similar_uniqueness.IsProfile M f →
+        Bio.smoluchowski_self_similar_uniqueness.IsProfile M g → f =ᵐ[MeasureTheory.volume.restrict (Set.Ioi 0)] g
+'Bio.smoluchowski_self_similar_uniqueness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay of the new declarations with leanchecker
+replaying proofs.«smoluchowski-self-similar-uniqueness»
+
+2. Direct type, no statement import and no placeholder.
+Compiling Direct.lean
+Bio.smoluchowski_self_similar_uniqueness.proof : ∀ (M : ℝ),
+  0 < M →
+    ∀ (f g : ℝ → ℝ),
+      Bio.smoluchowski_self_similar_uniqueness.IsProfile M f →
+        Bio.smoluchowski_self_similar_uniqueness.IsProfile M g → f =ᵐ[MeasureTheory.volume.restrict (Set.Ioi 0)] g
+'Bio.smoluchowski_self_similar_uniqueness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay of the new declarations with leanchecker
+replaying Direct
+
+Both versions passed compilation, the axiom audit and kernel replay.

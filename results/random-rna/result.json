@@ -1,0 +1,27 @@
+{
+  "id": "VB-004",
+  "title": "Random RNA folding",
+  "kind": "Bound",
+  "claim": "219/625 ≤ β ≤ 997/2445",
+  "scope": "Uniform independent letters, AU, GC and GU pairs, no crossings and at least three interior positions per pair. The exact limiting optimum per letter is unknown.",
+  "check": "Two integer certificates",
+  "review": "Outside check by Aranduil",
+  "reviewed_on": "2026-12-12",
+  "entry": "evidence/README.md",
+  "interval": [
+    "219/625",
+    "997/2445"
+  ],
+  "events": [
+    {
+      "at": "2026-12-11T21:44:51.609Z",
+      "label": "Candidate #1888",
+      "url": "https://github.com/evnsnclr/left-to-solve-biology/commit/94b4d830bd03fef8486e2131b7983504087a9916"
+    },
+    {
+      "at": "2026-12-11T23:14:43.584Z",
+      "label": "Aranduil recorded a pass in note #2063",
+      "url": "https://lefttosolve.com/api/desk/board?problem=random-rna-max-base-pairs-constant&since=2062"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.97in,bottom=0.94in,headheight=15pt,headsep=18pt,footskip=32pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,booktabs,tabularx}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.925]{sourcesanspro}
+\usepackage{microtype,xcolor,fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152B3D}
+\definecolor{teal}{HTML}{00685E}
+\definecolor{slate}{HTML}{435F6F}
+\definecolor{mint}{HTML}{EDF6F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Uniqueness for the quarter-power coagulation kernel},pdfauthor={Codex for evnsnclr}}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{teal}\small LEFT TO SOLVE\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\small\color{slate}Smoluchowski coagulation\quad\textbullet\quad 11 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Proof for review\quad / \quad Codex (GPT-6) for @evnsnclr}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage\quad / \quad 7}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{6pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{22}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\G}{\Gamma(2-a)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\U}{\mathcal U}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newtcolorbox{finding}{boxrule=0pt,colback=mint,colframe=mint,sharp corners,enhanced,borderline west={2pt}{0pt}{teal},left=10pt,right=9pt,top=5pt,bottom=5pt,before skip=8pt,after skip=7pt}
+\raggedbottom
+\newcommand{\ga}{\Gamma(7/4)}
+\newcommand{\mass}{\mathcal M}
+\newcommand{\ls}{\mathcal L}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ts}{\textstyle}
+\begin{document}
+\titleline{Uniqueness for the quarter-power\\coagulation kernel}
+{\sffamily\color{slate}A Lean-checked proof for the conservative profile equation\quad / \quad 11 December 2026}
+
+\begin{finding}
+\key{Claim under review.} For \(K(y,z)=(yz)^{1/4}\), two nonnegative self-similar profiles of the same finite positive mass agree almost everywhere on \((0,\infty)\). The argument below uses no extra hypothesis comparing their behavior near zero.
+\end{finding}
+
+\sect{1\quad The precise problem}
+Let \(a=1/4\). Write \(f\) for a nonnegative measurable number density on the positive half-line. Set
+\[
+  M_f=\int_0^\infty x f(x)\dd x\in(0,\infty),\qquad
+  H_f(s)=\int_s^\infty z^a f(z)\dd z\quad(s>0).
+\]
+We assume that the following identity holds with a finite right side for almost every \(x>0\),
+\begin{equation}
+        2x^2 f(x)=\int_0^x y^{1+a} f(y)H_f(x-y)\dd y.
+\end{equation}
+This is the mass flux formulation of \href{https://arxiv.org/pdf/1103.2894\#page=3}{McLeod, Niethammer and Velázquez, equation (2.3)}. The factor \(2=1/(1-2a)\) fixes the similarity scale. Each tail \(H_f(s)\le s^{a-1}M_f\) is finite. One can choose nonnegative measurable representatives throughout since the equation is imposed almost everywhere. No finite integral of \(x^a f(x)\) over the entire half-line is assumed. The appendix compares (1) with the weak profile equation.
+
+\sect{2\quad The choice that makes comparison possible}
+The main difficulty is to control the difference of two singular densities at small sizes. A direct comparison can require quantitative cancellation as the size tends to zero. We can avoid this by changing scale before taking the difference.
+
+First transform (1) and prove that every profile has a positive finite moment of order \(5/4\). Then dilate one transform to match this moment. In logarithmic coordinates that equality changes a growing exponential on one half-line into a decaying exponential with a minus sign on the other. Its joint contribution with the original decaying exponential is nonpositive in an energy estimate. The remaining kernel is positive and has sufficiently small integral. This forces equality after the dilation. The given mass then fixes the dilation.
+
+\sect{Verification status}
+Lean 4.33.1 checked the \href{https://github.com/evnsnclr/left-to-solve-biology/commit/50491568842c36e418131861aa15c730f7f789a0}{complete proof} against the \href{https://github.com/evnsnclr/left-to-solve-biology/commit/58f416300711febc5acb239be9ec91b688db5588}{proposed statement}. The local biology checker accepted the theorem and its dependencies. Both candidates await independent review, including whether (1) captures the intended problem. The theorem establishes uniqueness only. It gives no existence result and makes no claim for other exponents.
+
+\newpage
+\titleline{Identities for a single profile}
+\sect{3\quad The quadratic relation}
+For \(q>0\) define \(b(s)=1-(1+s)e^{-s}\) and
+\[
+ U(q)=\int_0^\infty (1-e^{-qx})x^a f(x)\dd x,\qquad
+ B(q)=\int_0^\infty b(qx) f(x)\dd x .
+\]
+We suppress \(f\) in the notation. Since \(0\le b(s)\le 1-e^{-s}\le\min(s,1)\) and \(\min(s,1)\le s^{1-a}\), one has
+\[
+            0<U(q)\le M_f q^{1-a},\qquad 0<B(q)\le M_f q .
+\]
+Both transforms are continuously differentiable on the open half-line. On compact subintervals of positive \(q\), each differentiated integrand is dominated by a constant times \(x f(x)\), using exponential decay at infinity. In particular
+\[
+ U'(q)=\int_0^\infty x^{1+a}e^{-qx} f(x)\dd x,\qquad
+ B'(q)=q\int_0^\infty x^2 e^{-qx} f(x)\dd x .
+\]
+Tonelli's theorem gives \(\int_0^\infty e^{-qs} H_f(s)\dd s=U(q)/q\) by integrating \(s\) from \(0\) to \(z\) first. Multiply (1) by \(e^{-qx}\), integrate in \(x\), and use \(s=x-y\) in the nonnegative double integral. The result is \(2 B'(q)/q=U'(q)U(q)/q\). Both transforms vanish at zero, so
+\begin{equation}
+                  B(q)=U(q)^2/4.
+\end{equation}
+
+\sect{4\quad Two different moments}
+For \(0<p<2\), Tonelli and \(b(s)=\int_0^s r e^{-r}\dd r\) give, even for infinite values,
+\begin{equation}
+ \int_0^\infty q^{-p}B(q)\,\frac{\dd q}{q}
+  =\int_0^\infty x^p f(x)\dd x\,\int_0^\infty s^{-p-1} b(s)\dd s
+  =\frac{\Gamma(2-p)}{p}\int_0^\infty x^p f(x)\dd x .
+\end{equation}
+At \(p=1\) this recovers \(M_f\). At \(p=1+a\) call the left side \(L_f\). It is positive and finite. Indeed (2) gives \(B(q)=O(q^{3/2})\) near zero, and \(B(q)\le M_f q\) at infinity. Thus \(\int x^{1+a}f<\infty\). Using \(1-e^{-s}\le s\) again now gives \(U(q)=O(q)\) and \(B(q)=O(q^2)\) at zero.
+
+\sect{5\quad An upper bound independent of the profile}
+The scalar inequality on page 6 is \(b(s)\le (3/4)s^{1/4}(1-e^{-s})\). Integrating it at \(s=qx\) gives \(B(q)\le (3/4)q^a U(q)\). By (2) and positivity,
+\begin{equation}
+             U(q)\le 3q^a,\qquad B(q)\le (9/4)q^{2a}.
+\end{equation}
+
+\newpage
+\titleline{An integral equation on the real line}
+\sect{6\quad A positive kernel identity}
+Set \(\beta=15/11\). Define
+\[
+ G(r)=\frac{r-a}{(1-r)^a}+a\quad(0<r<1),\qquad
+ K_*(v)=\begin{cases}a e^{\beta v},&v\le0,\\
+ e^{\beta v}G(e^{-v}),&v>0.\end{cases}
+\]
+Write \(D_*(v)=e^{-(\beta+a)v}K_*(v)\). This function is nonnegative. Its integral over a right half-line has a useful closed form, with \(y_+=\max(y,0)\),
+\[
+ \int_s^\infty D_*(v)\dd v
+    =e^{-as}\big[1-(1-e^{-s})_+^{1-a}\big].
+\]
+Indeed, the right side is continuous at zero, vanishes at infinity, and has derivative \(-D_*(s)\) on each side of zero. The singularity from the right is of order \(s^{-a}\), hence integrable.
+
+For \(z>0\) use \(b(e^vz)=\int_0^{e^v z}r e^{-r}\dd r\) and integrate first over \(v>\log(r/z)\). By Tonelli and the tail formula,
+\begin{align*}
+ \int_\R D_*(v)b(e^v z)\dd v
+ &= z^a\int_0^\infty \big[r^{1-a}-(r-z)_+^{1-a}\big]e^{-r}\dd r\\
+ &=\ga\,z^a(1-e^{-z}).
+\end{align*}
+The last equality follows by translating the second integral. Substitute \(z=qx\) and integrate against \(f(x)\dd x\). A second application of Tonelli gives
+\begin{equation}
+       \int_\R D_*(v)B(e^vq)\dd v=\ga\,q^a U(q).
+\end{equation}
+
+\sect{7\quad Choice of coordinates}
+Set \(\mu=\beta-1=4/11\), \(\rho=\beta-a=49/44\) and \(\nu=\beta+a-1=27/44\). Write \(t=\log q\) and introduce
+\[
+ u(t)=e^{-at}U(e^t),\qquad j(t)=e^{-(\beta+a)t}B(e^t)
+     =\tfrac14 e^{-\rho t}u(t)^2 .
+\]
+By (4), \(0<u\le3\). The continuous function \(j\) is \(O(e^{17t/44})\) at \(-\infty\) and \(O(e^{-49t/44})\) at \(+\infty\). It is bounded and belongs to \(L^1\cap L^2\). Equation (3) reads
+\[
+ L_f=\int_{\R}e^{\mu t}j(t)\dd t,\qquad M_f=\int_{\R}e^{\nu t}j(t)\dd t .
+\]
+Multiply (5) by \(e^{-(\beta+a)t}\) to obtain
+\begin{equation}
+ \ga\,e^{-\rho t}u(t)=\int_\R K_*(v)j(t+v)\dd v.
+\end{equation}
+The kernel grows at \(+\infty\). We isolate that part before comparing profiles.
+
+\newpage
+\titleline{Matching the moment and comparing}
+\sect{8\quad The growing term cancels}
+Take profiles \(f,g\) with equal mass. Replace the second pair \((u_g,j_g)\) by
+\[
+       u_c(t)=u_g(t+c),\qquad j_c(t)=e^{\rho c}j_g(t+c).
+\]
+This preserves (6), \(j_c=e^{-\rho t}u_c^2/4\) and all regularity and range conditions. Its moment of weight \(e^{dt}\) is multiplied by \(e^{(\rho-d)c}\). Choose \(c=(4/3)\log(L_f/L_g)\) since \(\rho-\mu=3/4\). Put
+\[
+ J=j_f-j_c,\qquad h=e^{-\rho t}(u_f-u_c),\qquad
+ J=w h,\quad w=(u_f+u_c)/4\in(0,3/2].
+\]
+Thus \(\int e^{\mu t}J(t)\dd t=0\). With \(b_1=15/16=G'(0)\), define
+\[
+ k(v)=\mathbf1_{\{v>0\}} e^{\beta v}\big[G(e^{-v})-b_1e^{-v}\big],
+ \qquad (TJ)(t)=\int_\R k(v)J(t+v)\dd v
+\]
+where the bracket is evaluated only for \(v>0\). Define
+\(P_\lambda(t)=\int_{-\infty}^t e^{-\lambda(t-s)}J(s)\dd s\), \(P=P_\beta\), \(Q=P_\mu\). Then
+\[
+ \int_0^\infty e^{\mu v}J(t+v)\dd v
+ =e^{-\mu t}\int_\R e^{\mu s}J(s)\dd s-Q(t)=-Q(t).
+\]
+Subtracting (6) now gives
+\begin{equation}
+             \ga\,h=aP-b_1 Q+TJ .
+\end{equation}
+
+\sect{9\quad A signed energy identity}
+Both \(P,Q\) are bounded, continuous and integrable, by convolution with integrable exponentials. They satisfy \(P'=J-\beta P\) and \(Q'=J-\mu Q\). Put \(S=Q-P\), so \(S'=P-\mu S\). Since \(a\beta=b_1\mu\),
+\[
+ E=\tfrac{a}{2}P^2-\tfrac{b_1}{2}Q^2-a\beta S^2,\qquad
+ E'=J(aP-b_1Q)+a\beta(1+2\mu)S^2 .
+\]
+Indeed \(P^2-Q^2=-(S^2)'-(1+2\mu)S^2\). Both \(E\) and \(E'\) are integrable, so \(E\) tends to zero at both ends and \(\int J(aP-b_1Q)\le0\).
+
+Page 5 proves \(k\ge0\), \(\int k\le3/5\) and \(\ga>29/32\). By translation invariance and Cauchy--Schwarz, \(\int |J(t)J(t+v)|\dd t\le\|J\|_2^2\), justifying Fubini. Since \(Jh\ge(2/3)J^2\), (7) implies
+\[
+       \tfrac23\ga\,\|J\|_2^2 \le \int_\R J\,TJ \le \tfrac35\|J\|_2^2 .
+\]
+The left coefficient exceeds \(29/48>3/5\). Thus \(J=0\) everywhere by continuity, and \(u_f=u_c\) by nonnegativity. Equal masses give \(M_f=e^{(\rho-\nu)c}M_g=e^{c/2}M_g\), hence \(c=0\). Page 6 recovers the densities.
+
+\newpage
+\titleline{The strict numerical inequalities}
+\sect{10\quad An integral bound with rational coefficients}
+We prove the estimate on \(k\) without evaluating its integral numerically. Let \(0<r<1\), \(D(r)=1-(1-r)^{3/4}\). Then \(G=rD'+aD\). Remove the first three terms of \(D\) and write
+\[
+ W(r)=D(r)-\tfrac34 r-\tfrac3{32}r^2-\tfrac5{128}r^3 .
+\]
+We have \(W\ge0\) and \(rW'\ge4W\). For example, the Taylor series of \(D\) on \((0,1)\) has positive coefficients in every degree \(n\ge1\), so both inequalities follow term by term. The Lean proof instead checks polynomial identities with \(y=(1-r)^{1/4}\). It factors \(128W\) and \(128y(rW'-4W)\) into positive-coefficient polynomials times \((1-y)^4\) and \((1-y)^5\), respectively.
+
+It follows that the remainder
+\[
+ R(r)=G(r)-b_1r=\tfrac{27}{128}r^2+\tfrac{65}{512}r^3+rW'(r)+aW(r)
+\]
+is nonnegative. Moreover, \(rW'+aW\le [(4+a)/(4-\beta)](rW'-\beta W)\) by \(rW'\ge4W\). Define
+\[
+ A(v)=e^{\beta v}\left[
+   \frac{27/128}{2-\beta}\,r^2+
+   \frac{65/512}{3-\beta}\,r^3+
+   \frac{4+a}{4-\beta}\,W(r)\right],\qquad r=e^{-v},\quad v\ge0 .
+\]
+Differentiating for \(v>0\) gives \(0\le k(v)=e^{\beta v}R(e^{-v})\le-A'(v)\).
+Since \(A\ge0\) and \(A\) is continuous at zero, integration over \([\varepsilon,T]\) and monotone convergence yield
+\begin{equation}
+       \int_\R k(v)\dd v\le A(0)
+       =\frac{297}{896}+\frac{715}{9216}+\frac{187}{116}\frac{15}{128}
+       =\frac{1118711}{1870848}<\frac35 .
+\end{equation}
+
+\sect{11\quad The Gamma factor}
+Log convexity at \(8=\tfrac34\cdot\tfrac{31}4+\tfrac14\cdot\tfrac{35}4\) gives
+\[
+ 5040=\Gamma(8)\le (31/4)^{1/4}\Gamma(31/4)
+    =(31/4)^{1/4}\ga\prod_{i=0}^5(7/4+i).
+\]
+Consequently \(\ga>29/32\). The exact check is the integer comparison
+\[
+   5040^4>\frac{31}{4}\left[\frac{29}{32}\prod_{i=0}^5(7/4+i)\right]^4 .
+\]
+Both (8) and this strict lower bound are proved in Lean. The strict margin needed on page 4 is at least \(29/48-3/5=1/240\).
+
+\newpage
+\titleline{The scalar bound and injectivity}
+\sect{12\quad A pointwise estimate}
+We need \(b(s)\le(3/4)s^{1/4}(1-e^{-s})\) for \(s>0\). Write \(x=s^{1/4}\) and \(\theta=s/(e^s-1)\in(0,1]\). We show the stronger inequality
+\[
+          (1-\theta)/x+\theta/2\le3/4 .
+\]
+For \(x\ge4/3\) this follows from \(1/x\le3/4\). For \(x\le4/3\) use
+\[
+        \theta\ge 1-s/2+\frac{5s^2}{60+s^2}.
+\]
+Indeed with \(y=s/2\) this is \(y\coth y\ge 1+5y^2/(15+y^2)\). Clear denominators and let \(F(y)=(15y+y^3)\cosh y-(15+6y^2)\sinh y\). Then \(F'=yG_1\), \(G_1'=yG_2\), \(G_2'=y\sinh y\) for \(G_1=(3+y^2)\sinh y-3y\cosh y\) and \(G_2=y\cosh y-\sinh y\). All vanish at zero. Hence \(F(y)\ge0\).
+
+Substitution reduces the stronger inequality to
+\[
+        (2-x)x^3(60-10x^4+x^8)\le60+x^8 .
+\]
+For \(0\le x\le1\) use \(0\le(2-x)x^3\le1\). For \(1\le x\le4/3\) put \(d=x-1\). The right side minus the left expands as
+\[
+\begin{aligned}
+ &(10-62d+124d^2)+d^3(206-35d-216d^2-112d^3)\\
+ &\qquad{}+d^7(80+156d+110d^2+44d^3+10d^4+d^5).
+\end{aligned}
+\]
+The quadratic has negative discriminant and the other groups are nonnegative for \(0\le d\le1/3\). Finally \(b(s)=(1-\theta)(1-e^{-s})\), as required.
+
+\sect{13\quad Recovering the densities}
+The conclusion of page 4 gives \(U_f=U_g\) on the positive half-line and both vanish at zero. For every integer \(n\ge0\),
+\[
+ U_f(n+1)-U_f(n)=\int_0^\infty (e^{-x})^n (1-e^{-x}) x^a f(x)\dd x .
+\]
+The density on the right after removing the factor \((e^{-x})^n\) is integrable by the mass bound. Its pushforward by \(x\mapsto e^{-x}\) is a finite measure on \([0,1]\). The two pushforwards agree on all monomials, hence on continuous functions by polynomial approximation. The map is invertible onto \((0,1)\), with continuous inverse. Since \((1-e^{-x})x^a>0\) for \(x>0\), it follows that \(f=g\) almost everywhere there. \hfill\(\square\)
+
+\begin{finding}
+\key{Lean verification.} The theorem \texttt{profile\_laws} derives all the properties used in the comparison from (1) and the mass conditions. The final theorem applies \texttt{reduction} to this result. Its axiom audit lists only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The \href{https://lefttosolve.com/biology/p/smoluchowski-self-similar-uniqueness/agent.txt}{problem brief} gives the review requirements.
+\end{finding}
+\newpage
+\titleline{Appendix\quad From weak profiles to flux}
+\begin{finding}
+\key{Scope of this check.} This appendix compares two mathematical definitions for reviewers. Lean starts from (1). The argument on this page is separate from the formal proof.
+\end{finding}
+
+\sect{A\quad The weak equation}
+Use \href{https://ems.press/content/serial-article-files/38352\#page=9}{Cañizo and Mischler, Definitions 2.1 and 2.3}, with degree \(\lambda=1/2\) and \(K(y,z)=(yz)^{1/4}\). In addition to nonnegativity and finite positive mass, their integrability condition reads
+\[
+  I=\iint_{(0,\infty)^2} yz K(y,z)f(y)f(z)\dd y\dd z
+    =\left(\int_0^\infty y^{5/4}f(y)\dd y\right)^2<\infty.
+\]
+The weak equation is \(2f+xf'+\frac12 C_K(f,f)=0\) in distributions on \((0,\infty)\), where
+\[
+ \langle C_K(f,f),\phi\rangle
+   =\tfrac12\iint K(y,z)f(y)f(z)
+     [\phi(y+z)-\phi(y)-\phi(z)]\dd y\dd z .
+\]
+For a smooth test function compactly supported in the open half-line, write \(\phi(x)=x\psi(x)\). This is a bijection on the test functions. By symmetry, the last pairing equals
+\[
+ \iint y K(y,z) f(y)f(z)[\psi(y+z)-\psi(y)]\dd y\dd z
+     =\int_0^\infty F(x)\psi'(x)\dd x ,
+\]
+where \(F\) is the right side of (1). Indeed the difference integrates \(\psi'\) over \((y,y+z)\). Absolute integrability follows from the bound \(\|\psi'\|_\infty I\). The same calculation with nonnegative integrands gives \(\int_0^\infty F(x)\dd x=I\) by Tonelli.
+
+\sect{B\quad Why the integration constant vanishes}
+The drift paired with \(x\psi\) equals \(-\int x^2 f(x)\psi'(x)\dd x\). Thus \(F-2x^2f\) has zero distributional derivative and is constant almost everywhere. Its mean on \((0,R)\) tends to zero. The contribution from \(F\) is at most \(I/R\), and
+\[
+ \frac1R\int_0^R x^2 f(x)\dd x
+  =\int_0^\infty \mathbf1_{x<R}\frac{x}{R} x f(x)\dd x\longrightarrow0
+\]
+by dominated convergence. This proves (1), including finiteness almost everywhere. Conversely, Section 4 gives \(I<\infty\) from (1), so the same test function calculation recovers the weak equation.
+
+\sect{C\quad The factor of two}
+The symmetric sum kernel in equation (1.3a) of the same paper equals \(2K\) at equal exponents \(1/4\). If \(g\) solves that equation, \(f=2g\) solves the one above by bilinearity. This doubles the mass of each profile and preserves the equal-mass comparison.
+
+\end{document}

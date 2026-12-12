@@ -1,0 +1,13 @@
+{
+  "id": "VB-000",
+  "title": "Replace with a short title",
+  "kind": "Bound",
+  "claim": "Exact inequality or measured estimate and uncertainty",
+  "scope": "Model or population, assumptions, units and exclusions",
+  "check": "How to check this version",
+  "review": "Local checks only",
+  "reviewed_on": "YYYY-MM-DD",
+  "entry": "evidence/README.md",
+  "interval": null,
+  "events": []
+}

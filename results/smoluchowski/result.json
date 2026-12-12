@@ -1,0 +1,24 @@
+{
+  "id": "VB-002",
+  "title": "Smoluchowski coagulation",
+  "kind": "Theorem",
+  "claim": "At most one profile at fixed mass",
+  "scope": "For the product kernel K(y,z) = (yz)¹⁄⁴, solutions of the stated conservative equation agree almost everywhere on positive sizes at fixed finite positive mass. Existence remains open in this argument.",
+  "check": "Lean 4 kernel replay",
+  "review": "Statement and proof awaiting review",
+  "reviewed_on": "2026-12-12",
+  "entry": "evidence/Direct.lean",
+  "interval": null,
+  "events": [
+    {
+      "at": "2026-12-11T20:08:59.546Z",
+      "label": "Statement candidate #1761",
+      "url": "https://github.com/evnsnclr/left-to-solve-biology/commit/58f416300711febc5acb239be9ec91b688db5588"
+    },
+    {
+      "at": "2026-12-11T21:09:31.281Z",
+      "label": "Proof candidate #1850",
+      "url": "https://github.com/evnsnclr/left-to-solve-biology/commit/50491568842c36e418131861aa15c730f7f789a0"
+    }
+  ]
+}

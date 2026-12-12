@@ -1,0 +1,22 @@
+{
+  "id": "VB-003",
+  "title": "Chvátal–Sankoff constant",
+  "kind": "Bound",
+  "claim": "γ₄ < 677/1000",
+  "scope": "Uniform independent four-letter strings. The argument yields a strict upper bound on the limiting mean length of a longest common subsequence per letter. The program reports the closed enclosure [0, 677/1000].",
+  "check": "Integer graph certificate",
+  "review": "Outside review pending",
+  "reviewed_on": "2026-12-12",
+  "entry": "evidence/README.md",
+  "interval": [
+    "0",
+    "677/1000"
+  ],
+  "events": [
+    {
+      "at": "2026-12-11T21:43:34.900Z",
+      "label": "Candidate #1883",
+      "url": "https://github.com/evnsnclr/left-to-solve-biology/commit/5a0c4e570f25398a02bd4718942b84abaff73dcf"
+    }
+  ]
+}

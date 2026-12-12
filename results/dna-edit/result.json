@@ -1,0 +1,19 @@
+{
+  "id": "VB-001",
+  "title": "Quaternary edit codes",
+  "kind": "Exact value",
+  "claim": "E₄(6,4) = 30",
+  "scope": "Length-six words over four symbols with minimum unit-cost edit distance four. The contribution is the upper bound. Abraham Yeung supplied a matching construction.",
+  "check": "Exhaustive C++ search",
+  "review": "Manual review requested",
+  "reviewed_on": "2026-12-12",
+  "entry": "evidence/note.md",
+  "interval": null,
+  "events": [
+    {
+      "at": "2026-12-11T20:34:10Z",
+      "label": "DNA note submitted in PR #237",
+      "url": "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/237"
+    }
+  ]
+}

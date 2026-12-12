@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "To cite the collection, use this record. For a specific finding, include its VB identifier, the release tag or commit, and the sources credited in that entry."
+title: "Verifiable Biology"
+authors:
+  - family-names: Smith
+    given-names: Evan
+    website: "https://github.com/evnsnclr"
+repository-code: "https://github.com/evnsnclr/verifiable-biology"
+abstract: "A collection of mathematical biology proofs, bounds, and reproducible computations. Each record identifies the claim, its assumptions, its verification method, and its review history."
+keywords:
+  - mathematical biology
+  - formal verification
+  - reproducible research
+  - computer-assisted proofs
