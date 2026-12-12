@@ -1,0 +1,6 @@
+iteration 16, maximum ratio 1.061048865
+iteration 32, maximum ratio 0.999997497
+iteration 48, maximum ratio 0.999997556
+iteration 56, maximum ratio 0.999997556
+139400034 strict inequalities, minimum integer slack 71935907
+{"interval": ["205286873/625000000", "0.503"]}

@@ -51,3 +51,13 @@ Recovery rate one and rate λ per occupied nearest neighbor on the infinite squa
 Bound · Exact integer dual · Local checks only (checked 2026-12-12 UTC)
 
 [Read and reproduce](results/contact-process/) · [Evidence](results/contact-process/evidence/README.md) · [Record](results/contact-process/result.json) · [SHA-256](results/contact-process/SHA256SUMS)
+
+## VB-006 · [Eden growth on the square lattice](results/eden-lower/)
+
+**μ(e₁) ≥ 205286873/625000000**
+
+Axial first-passage time per unit distance on the undirected square lattice with independent rate-one exponential edge weights. The lower endpoint is 0.3284589968.
+
+Bound · Exact transfer inequalities · Local checks only (checked 2026-12-12 UTC)
+
+[Read and reproduce](results/eden-lower/) · [Evidence](results/eden-lower/evidence/README.md) · [Record](results/eden-lower/result.json) · [SHA-256](results/eden-lower/SHA256SUMS)

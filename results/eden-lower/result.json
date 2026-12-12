@@ -1,0 +1,16 @@
+{
+  "id": "VB-006",
+  "title": "Eden growth on the square lattice",
+  "kind": "Bound",
+  "claim": "μ(e₁) ≥ 205286873/625000000",
+  "scope": "Axial first-passage time per unit distance on the undirected square lattice with independent rate-one exponential edge weights. The lower endpoint is 0.3284589968.",
+  "check": "Exact transfer inequalities",
+  "review": "Local checks only",
+  "reviewed_on": "2026-12-12",
+  "entry": "evidence/README.md",
+  "interval": [
+    "205286873/625000000",
+    "0.503"
+  ],
+  "events": []
+}

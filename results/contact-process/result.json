@@ -12,5 +12,11 @@
     "1573/4000",
     "2"
   ],
-  "events": []
+  "events": [
+    {
+      "at": "2026-12-12T04:19:53Z",
+      "label": "Released the 1573/4000 certificate in v1.1.0",
+      "url": "https://github.com/evnsnclr/verifiable-biology/releases/tag/v1.1.0"
+    }
+  ]
 }

@@ -1,0 +1,12 @@
+2026-12-11T23:12:19Z
+eden-lower  eden-fpp-time-constant-z2
+67c37f4f25771876eaf1e97fc955830b5b32a26c6d207b6a36e3c168afb955f5  README.md
+14c5106c25e425f4f07d6f041e07d89ead5e72fcea3794529d56ae469fdc6e34  claim.json
+298bf6e41b3bd2883e434922128b23a020fb386b5a8989e2e1aa449008f09837  run.py
+sha256:d33b04878620bd2f169ad5e87adee3cfb555dfbebe963f78114049177af677c2 linux arm64
+Runner and machine-readable target at a84d25c5621c4f1c416613194da4408ccc15bc2b
+run: exit 0 after 206 s (docker sandbox)
+certified: the run's interval [205286873/625000000, 503/1000] lies inside the claimed [205286873/625000000, 503/1000] (exact rational comparison)
+target established: lower bound 205286873/625000000 > 3/10
+runner exit 0
+2026-12-11T23:15:45Z
