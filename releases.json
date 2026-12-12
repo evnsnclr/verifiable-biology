@@ -1,0 +1,32 @@
+[
+  {
+    "tag": "v1.0.0",
+    "at": "2026-12-12T04:18:20Z",
+    "commit": "842f1235213f6014027c53eed6fe22d0be5e24fc",
+    "sha256": "44f92b140a51c94dafadb8ad0db7a83aa41faad01e791909c2c8d801930d41af",
+    "results": [
+      "VB-001",
+      "VB-002",
+      "VB-003",
+      "VB-004"
+    ]
+  },
+  {
+    "tag": "v1.1.0",
+    "at": "2026-12-12T04:19:53Z",
+    "commit": "7e5d566ab0509b02388e883fb2181a45d71a2bc7",
+    "sha256": "411f1cb5d02603ec1b5c63ced83cdafeda8188bf5b0b6f049d4d2dd2d5f53d4e",
+    "results": [
+      "VB-005"
+    ]
+  },
+  {
+    "tag": "v1.2.0",
+    "at": "2026-12-12T04:20:49Z",
+    "commit": "a37fef9d380555e2f5aed016a72c5cc1f606522c",
+    "sha256": "18968fda90c5ef914140ab68c6b4db01d0800c563da263187d0b1c24a25beee5",
+    "results": [
+      "VB-006"
+    ]
+  }
+]

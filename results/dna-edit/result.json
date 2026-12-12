@@ -15,5 +15,16 @@
       "label": "DNA note submitted in PR #237",
       "url": "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/237"
     }
+  ],
+  "keywords": [
+    "DNA",
+    "Levenshtein",
+    "edit distance",
+    "E4(6,4)",
+    "exhaustive search",
+    "Yeung",
+    "Ashlock",
+    "Houghten",
+    "PR 237"
   ]
 }

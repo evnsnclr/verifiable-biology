@@ -2,7 +2,7 @@
   "id": "VB-002",
   "title": "Smoluchowski coagulation",
   "kind": "Theorem",
-  "claim": "At most one profile at fixed mass",
+  "claim": "At most one profile at fixed mass for K(y,z) = (yz)¹⁄⁴",
   "scope": "For the product kernel K(y,z) = (yz)¹⁄⁴, solutions of the stated conservative equation agree almost everywhere on positive sizes at fixed finite positive mass. Existence remains open in this argument.",
   "check": "Lean 4 kernel replay",
   "review": "Statement and proof awaiting review",
@@ -20,5 +20,16 @@
       "label": "Proof candidate #1850",
       "url": "https://github.com/evnsnclr/left-to-solve-biology/commit/50491568842c36e418131861aa15c730f7f789a0"
     }
+  ],
+  "keywords": [
+    "uniqueness",
+    "self-similar profiles",
+    "coagulation equation",
+    "quarter-power kernel",
+    "Lean 4",
+    "Mathlib",
+    "McLeod",
+    "Niethammer",
+    "Velázquez"
   ]
 }

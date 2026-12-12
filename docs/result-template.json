@@ -9,5 +9,8 @@
   "reviewed_on": "YYYY-MM-DD",
   "entry": "evidence/README.md",
   "interval": null,
-  "events": []
+  "events": [],
+  "keywords": [
+    "Synonyms and common abbreviations"
+  ]
 }

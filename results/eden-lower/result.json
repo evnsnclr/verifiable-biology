@@ -2,7 +2,7 @@
   "id": "VB-006",
   "title": "Eden growth on the square lattice",
   "kind": "Bound",
-  "claim": "μ(e₁) ≥ 205286873/625000000",
+  "claim": "μ(e₁) ≥ 205286873/625000000 = 0.3284589968",
   "scope": "Axial first-passage time per unit distance on the undirected square lattice with independent rate-one exponential edge weights. The lower endpoint is 0.3284589968.",
   "check": "Exact transfer inequalities",
   "review": "Local checks only",
@@ -12,5 +12,15 @@
     "205286873/625000000",
     "0.503"
   ],
-  "events": []
+  "events": [],
+  "keywords": [
+    "first passage percolation",
+    "FPP",
+    "Z2",
+    "time constant",
+    "mu",
+    "geodesic",
+    "TheBeems",
+    "retiredrats"
+  ]
 }

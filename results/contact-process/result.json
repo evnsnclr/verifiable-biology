@@ -2,7 +2,7 @@
   "id": "VB-005",
   "title": "Square-lattice contact process",
   "kind": "Bound",
-  "claim": "λc ≥ 1573/4000",
+  "claim": "λc ≥ 1573/4000 = 0.39325",
   "scope": "Recovery rate one and rate λ per occupied nearest neighbor on the infinite square lattice. The lower endpoint is 0.39325. The exact critical rate is unknown.",
   "check": "Exact integer dual",
   "review": "Local checks only",
@@ -12,11 +12,15 @@
     "1573/4000",
     "2"
   ],
-  "events": [
-    {
-      "at": "2026-12-12T04:19:53Z",
-      "label": "Released the 1573/4000 certificate in v1.1.0",
-      "url": "https://github.com/evnsnclr/verifiable-biology/releases/tag/v1.1.0"
-    }
+  "events": [],
+  "keywords": [
+    "contact process",
+    "Z2",
+    "lambda",
+    "critical rate",
+    "invariant measure",
+    "linear programming",
+    "Cho",
+    "tugayabdulla"
   ]
 }

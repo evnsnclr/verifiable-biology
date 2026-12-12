@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse mathematical biology proofs and bounds from Evan Smith. Read the arguments, replay the checks, and cite specific versions.">
+  <title>Verifiable Biology · Research catalog</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">Skip to results</a>
+  <div class="paper">
+    <header>
+      <a href="./" class="brand"><img width="30" height="30" src="mark.svg" alt="">Research catalog</a>
+      <nav aria-label="Research links">
+        <a href="@REPO@/blob/main/docs/verification.md">Verification</a>
+        <a href="@REPO@/blob/main/HISTORY.md">History</a>
+        <a href="@REPO@" class="external">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Verifiable <em>Biology</em></h1>
+          <p>Proofs, bounds, and reproducible discoveries in biology.</p>
+          <div class="credit">Curated by <a href="https://github.com/evnsnclr">Evan Smith</a> with OpenAI tools.</div>
+        </div>
+        <a class="figure" href="#VB-004" aria-label="View VB-004, random RNA folding">
+          @DIAGRAM@
+          <span><b>VB-004</b> &nbsp; One noncrossing RNA matching <i aria-hidden="true">↘</i></span>
+        </a>
+      </div>
+      <section id="catalog" aria-labelledby="heading">
+        <div class="controls">
+          <h2 id="heading">Results <span id="count" aria-live="polite">@COUNT@</span></h2>
+          <div class="filters" hidden>
+            <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15.4 15.4 5.4 5.4"/></svg>
+              <input id="query" type="search" autocomplete="off" placeholder="Search results" aria-label="Search results">
+              <kbd>/</kbd>
+            </label>
+            <label><span class="sr">Filter by result type</span>
+              <select id="kind"><option value="">All types</option>@KINDS@</select>
+            </label>
+          </div>
+        </div>
+        <div class="grid table-head" aria-hidden="true"><span>ID</span><span>Problem</span><span>Claim</span><span>Verification &amp; review</span><span></span></div>
+        <div class="entries">
+@ROWS@
+        </div>
+        <div id="empty" hidden>No results match these filters. <button type="button" id="reset">Show all results</button></div>
+        <div class="note">
+          <p>Open a result for its assumptions, evidence and citation. Each review applies to the version it names.</p>
+          <a href="@REPO@/releases">Download releases <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="wordmark" href="./">Verifiable <em>Biology</em></a>
+      <nav aria-label="More information">
+        <a href="@REPO@/blob/main/CITATION.cff">Cite the collection</a>
+        <a href="@REPO@/blob/main/CONTRIBUTING.md">Contribute</a>
+        <a href="@REPO@/issues">Corrections</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

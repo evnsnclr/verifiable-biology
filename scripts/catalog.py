@@ -3,17 +3,22 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from datetime import date, datetime, timezone
 from fractions import Fraction
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.dont_write_bytecode = True
+from render import make_page
+
 RESULTS = ROOT / "results"
 REPO = "https://github.com/evnsnclr/verifiable-biology"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 FIELDS = {"id", "title", "kind", "claim", "scope", "check", "review",
-          "reviewed_on", "entry", "interval", "events"}
+          "reviewed_on", "entry", "interval", "events", "keywords"}
 
 
 def require(ok, error):
@@ -44,12 +49,14 @@ def read_record(folder):
     path = folder / "result.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     require(set(data) == FIELDS, f"fields in {path}")
-    for key in FIELDS - {"events", "interval"}:
+    for key in FIELDS - {"events", "interval", "keywords"}:
         value = data[key]
         require(isinstance(value, str) and value.strip() and not re.search(r"[|\r\n]", value),
                 f"{path}: invalid {key}")
     require(re.fullmatch(r"VB-[0-9]{3,}", data["id"]) and int(data["id"][3:]) > 0, path)
-    date.fromisoformat(data["reviewed_on"])
+    require(date.fromisoformat(data["reviewed_on"]) <= datetime.now(timezone.utc).date(), path)
+    require(isinstance(data["keywords"], list) and
+            all(isinstance(k, str) and k.strip() for k in data["keywords"]), f"{path}: keywords")
     require((folder / data["entry"]) in evidence_files(folder), f"{path}: entry")
     require((folder / "README.md").read_text(encoding="utf-8").startswith("# " + data["id"] + " "),
             f"{path}: result page must begin with its identifier")
@@ -69,8 +76,27 @@ def read_record(folder):
     return dict(data, slug=folder.name)
 
 
-def make_indexes(records):
-    links = ("[Full catalog](CONTENTS.md) · [Verification](docs/verification.md) · "
+def read_releases(records):
+    releases = json.loads((ROOT / "releases.json").read_text())
+    ids = {row["id"] for row in records}
+    tags = set()
+    previous = None
+    for item in releases:
+        tag = item["tag"]
+        require(re.fullmatch(r"v[0-9]+[.][0-9]+[.][0-9]+", tag) and tag not in tags, tag)
+        tags.add(tag)
+        require(re.fullmatch(r"[0-9a-f]{40}", item["commit"]), tag)
+        require(re.fullmatch(r"[0-9a-f]{64}", item["sha256"]), tag)
+        stamp = datetime.fromisoformat(item["at"])
+        require(item["at"].endswith("Z") and stamp <= datetime.now(timezone.utc)
+                and (not previous or previous < stamp), tag)
+        previous = stamp
+        require(item["results"] and set(item["results"]) <= ids, tag)
+    return releases
+
+
+def make_indexes(records, releases):
+    links = ("[Search the collection](https://evnsnclr.github.io/verifiable-biology/) · [Full catalog](CONTENTS.md) · [Verification](docs/verification.md) · "
              "[History](HISTORY.md) · [Cite](CITATION.cff) · [Releases](" + REPO + "/releases)")
     home = [
         "# Verifiable Biology", "",
@@ -88,6 +114,15 @@ def make_indexes(records):
                "worldwide priority nor peer review.", "",
                "| UTC | Result | Event |", "| --- | --- | --- |"]
     events = []
+    result_links = {r["id"]: f"[{r['id']}](results/{r['slug']}/)" for r in records}
+    for version in releases:
+        stamp = datetime.fromisoformat(version["at"])
+        tag = version["tag"]
+        ids = ", ".join(result_links[i] for i in version["results"])
+        events.append((stamp, f"| {stamp:%Y-%m-%d %H:%M:%S} | {ids} | "
+                       f"[{tag}]({REPO}/releases/tag/{tag}) · "
+                       f"[{version['commit'][:10]}]({REPO}/commit/{version['commit']}) · "
+                       f"[SHA-256]({REPO}/releases/download/{tag}/SHA256SUMS) |"))
     for row in records:
         label = row["id"]
         folder = "results/" + row["slug"]
@@ -104,6 +139,9 @@ def make_indexes(records):
             events.append((stamp, f"| {stamp:%Y-%m-%d %H:%M:%S} | [{label}]({folder}/) "
                            f"| [{event['label']}]({event['url']}) |"))
     history += [line for _, line in sorted(events, reverse=True)]
+    history += ["", "The [release ledger](releases.json) records the published GitHub timestamps, "
+                "full commit IDs and SHA-256 digests of the named ZIP files. Each release row "
+                "lists the records introduced or revised in that version."]
     home.extend(["", "The results above concern mathematical models. A proof can settle a stated "
                  "theorem while the connection to a broader biological question remains open. "
                  "The review column describes the linked version. See the [dated records](CONTENTS.md) "
@@ -154,7 +192,11 @@ def main():
     ids = [int(r["id"][3:]) for r in records]
     require(ids and len(ids) == len(set(ids)), "empty catalog or duplicate ID")
     records.sort(key=lambda row: int(row["id"][3:]))
-    pages = make_indexes(records)
+    releases = read_releases(records)
+    pages = make_indexes(records, releases)
+    pages["docs/index.html"] = make_page(records, releases, REPO)
+    for asset in ("style.css", "catalog.js", "mark.svg", ".nojekyll"):
+        require((ROOT / "docs" / asset).is_file(), asset)
     for name, content in pages.items():
         path = ROOT / name
         if args.write:
