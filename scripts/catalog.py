@@ -78,10 +78,12 @@ def read_record(folder):
 
 def read_releases(records):
     releases = json.loads((ROOT / "releases.json").read_text())
+    require(isinstance(releases, list), "releases.json must contain an array")
     ids = {row["id"] for row in records}
     tags = set()
     previous = None
     for item in releases:
+        require(set(item) == {"tag", "at", "commit", "sha256", "results"}, "unexpected release fields")
         tag = item["tag"]
         require(re.fullmatch(r"v[0-9]+[.][0-9]+[.][0-9]+", tag) and tag not in tags, tag)
         tags.add(tag)
@@ -91,7 +93,9 @@ def read_releases(records):
         require(item["at"].endswith("Z") and stamp <= datetime.now(timezone.utc)
                 and (not previous or previous < stamp), tag)
         previous = stamp
-        require(item["results"] and set(item["results"]) <= ids, tag)
+        keys = item["results"]
+        require(isinstance(keys, list) and keys and len(set(keys)) == len(keys)
+                and set(keys) <= ids, f"{tag} result IDs")
     return releases
 
 

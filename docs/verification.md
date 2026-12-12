@@ -14,6 +14,16 @@ python3 -I scripts/catalog.py --check
 
 This uses only the standard library. It compares each evidence file with its recorded SHA-256 digest, checks exact interval metadata, resolves local Markdown links and checks the generated indexes. The same check runs on GitHub. It does not execute proof code. For provenance, start from a trusted release or pinned commit. A manifest in a working copy can be edited along with the files.
 
+## Verify a published download
+
+From a full Git clone of the current catalog, check one entry in the [release ledger](../releases.json). Omit the tag to check every recorded release.
+
+```sh
+python3 -I scripts/release.py verify v1.2.0
+```
+
+This reads GitHub without signing in. It checks the tag's commit, publication time, asset digests, checksum file, ZIP contents and result IDs. It compares every archived file with the Git tree without extracting or executing the download. It requires network access and local copies of the recorded commits. The check detects differences from your copy of the ledger. It cannot establish who first proved a claim.
+
 ## Check the argument
 
 | Evidence | What to verify | What still needs mathematical review |
